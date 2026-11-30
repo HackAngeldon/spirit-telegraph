@@ -6,35 +6,79 @@
   min-height: 100%;
   display: grid;
   grid-template-rows: auto 1fr;
+  overflow-x: hidden;
 }
 
 .topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1rem;
-  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  gap: 0.5rem 1rem;
+  padding: 0.65rem clamp(0.75rem, 3vw, 2rem);
   border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(4px);
+  /* Prevent the topbar itself from becoming a scroll container */
+  overflow: visible;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-right: auto;
+  flex-shrink: 0;
 }
 
 .brand h1 {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-size: clamp(1.1rem, 2.6vw, 1.8rem);
   color: var(--brass-light);
   white-space: nowrap;
+}
+
+/* On very small screens the brand takes the full first line */
+.topbar-right {
+  display: contents;
 }
 
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+/* On narrow screens, chips and nav each take their own row */
+@media (max-width: 600px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand brand'
+      'status nav';
+    gap: 0.4rem 0.5rem;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .status {
+    grid-area: status;
+    overflow: hidden;
+  }
+
+  .nav {
+    grid-area: nav;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  /* Truncate long status chip text on mobile */
+  .chip {
+    max-width: 44vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .nav .btn[aria-current='page'] {
@@ -45,7 +89,10 @@
 .page {
   width: min(1200px, 100%);
   margin: 0 auto;
-  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 3vw, 2rem) 3rem;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem) clamp(0.75rem, 3vw, 2rem) 3rem;
+  /* Prevent children from poking outside */
+  overflow-x: hidden;
+  min-width: 0;
 }
 
 .banner {
@@ -63,19 +110,33 @@
   border-radius: 16px;
   padding: 1rem 1.25rem;
   box-shadow: var(--shadow);
+  /* Panels must never overflow their column */
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 .panel-title {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
   margin-bottom: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .panel-title h2,
 .panel-title h3 {
   color: var(--brass-light);
+  /* Prevent heading from pushing the hint off-screen */
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.panel-title .hint {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: 0.875rem;
 }
 
 /* --- Status ----------------------------------------------------------------- */
@@ -84,26 +145,30 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  min-width: 0;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 36px;
-  padding: 0.25rem 0.75rem;
+  /* 44px minimum touch target (accessibility rule: targets ≥ 44×44px) */
+  min-height: 44px;
+  padding: 0.25rem 0.65rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-2);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .chip-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--text-soft);
 }
@@ -177,35 +242,44 @@
 .telegraph {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  /* Right column has a minimum of 280px so the brass key always fits; on small screens it collapses */
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
   grid-template-areas:
     'caregiver caregiver'
     'telegram key'
     'side side';
   align-items: start;
+  /* Prevent the grid from causing horizontal overflow */
+  width: 100%;
+  min-width: 0;
 }
 
 .telegraph .caregiver {
   grid-area: caregiver;
+  min-width: 0;
 }
 
 .telegraph .telegram-wrap {
   grid-area: telegram;
+  min-width: 0;
 }
 
 .telegraph .key-area {
   grid-area: key;
+  min-width: 0;
 }
 
 .telegraph .side {
   grid-area: side;
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   align-items: start;
+  min-width: 0;
 }
 
-@media (max-width: 900px) {
+/* Collapse to single column below 820px */
+@media (max-width: 820px) {
   .telegraph {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -213,6 +287,12 @@
       'telegram'
       'key'
       'side';
+  }
+
+  .telegraph .key-area {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
   }
 }
 
@@ -227,13 +307,17 @@
 
 .caregiver-row form {
   display: flex;
-  flex: 1 1 320px;
+  /* Allow the form to shrink below 320px on narrow screens */
+  flex: 1 1 240px;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .caregiver-row input {
   flex: 1;
   min-width: 0;
+  /* Prevents the input from overflowing its flex parent */
+  width: 0;
 }
 
 .heard {
@@ -242,12 +326,18 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  /* Heard text must wrap, not overflow */
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .heard q {
   font-weight: 700;
   color: var(--ghost);
+  /* Quotes with very long text need to wrap */
+  overflow-wrap: anywhere;
 }
 
 /* --- Telegram ----------------------------------------------------------------- */
@@ -260,6 +350,8 @@
   border-radius: 6px;
   padding: 1rem 1.25rem 1.25rem;
   box-shadow: var(--shadow);
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 .telegram-head {
@@ -273,15 +365,21 @@
   font-family: 'IM Fell English', Georgia, serif;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .telegram-text {
+  /* 32px minimum per accessibility rules; scales up to 64px via settings */
   min-height: 2.6em;
+  font-size: clamp(2rem, 5vw, 2.5rem);
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: 0.04em;
+  /* Wrap long words / codes without horizontal scroll */
   overflow-wrap: anywhere;
+  word-break: break-word;
   font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
 }
 
@@ -341,6 +439,9 @@
   background: transparent;
   color: var(--ink);
   border-color: var(--ink-soft);
+  /* Buttons shrink to their text, never overflow */
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .telegram-actions .btn:hover {
@@ -367,21 +468,30 @@
   color: var(--ink);
   border-top: 2px dashed var(--ink-soft);
   border-bottom: 2px dashed var(--ink-soft);
-  overflow: hidden;
+  /* Scroll the tape symbols horizontally rather than clipping them */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* hide scrollbar — the tape scrolls silently */
+}
+
+.tape::-webkit-scrollbar {
+  display: none;
 }
 
 .tape-label {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--ink-soft);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   margin-right: 0.5rem;
+  flex-shrink: 0;
 }
 
 .tape-symbols {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  flex-shrink: 0;
 }
 
 .tape-symbols .glyph {
@@ -399,12 +509,16 @@
   margin-left: auto;
   font-weight: 700;
   color: var(--ink-soft);
+  flex-shrink: 0;
+  padding-left: 0.5rem;
 }
 
 .tape-unknown {
   margin-left: auto;
   font-weight: 700;
   color: var(--oxblood);
+  flex-shrink: 0;
+  padding-left: 0.5rem;
 }
 
 :root[data-theme='contrast-dark'] .tape-unknown {
@@ -417,6 +531,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.28em;
+  /* Glyphs should never force a parent to overflow */
+  flex-shrink: 0;
 }
 
 .glyph {
@@ -455,10 +571,14 @@
   background: var(--ghost-dim);
   color: var(--ghost);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
   cursor: pointer;
   animation: ink 420ms ease-out;
+  /* Long suggestions wrap rather than overflow */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 :root[data-theme='seance'] .suggestion {
@@ -494,6 +614,7 @@
 .suggestions-empty {
   color: var(--text-soft);
   align-self: center;
+  font-size: 0.95rem;
 }
 
 /* --- Brass key ------------------------------------------------------------------ */
@@ -510,6 +631,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
+  width: 100%;
 }
 
 .brass-key {
@@ -529,14 +651,15 @@
 }
 
 .brass-key svg {
-  width: clamp(220px, 26vw, 320px);
+  /* Key scales between 160px and 320px, capped to 90% of the viewport width */
+  width: clamp(160px, min(26vw, 90vw), 320px);
   height: auto;
   display: block;
   filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.45));
 }
 
 .brass-key.small svg {
-  width: clamp(160px, 22vw, 220px);
+  width: clamp(140px, min(22vw, 42vw), 220px);
 }
 
 .brass-key .lever {
@@ -550,12 +673,16 @@
 
 .brass-key .key-label {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .key-hint {
   color: var(--text-soft);
   text-align: center;
+  font-size: 0.95rem;
+  /* Wrap long hints */
+  overflow-wrap: break-word;
+  max-width: 36ch;
 }
 
 .key-hint kbd {
@@ -573,11 +700,12 @@
   gap: 1rem;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
   padding: 0.75rem 1rem;
   border: 3px solid var(--brass);
   border-radius: 14px;
   background: var(--surface-2);
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
@@ -591,21 +719,25 @@
 
 .cheat {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-  gap: 0.35rem 0.75rem;
+  /* Minimum 100px so glyphs always have space; auto-fill packs as many columns as fit */
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.3rem 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .cheat li {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem;
   padding: 0.25rem 0.4rem;
   border-radius: 6px;
+  /* Clip glyph runs that might be very long (e.g. SOS) instead of overflowing */
+  overflow: hidden;
+  min-width: 0;
 }
 
 .cheat li:nth-child(odd) {
@@ -615,10 +747,23 @@
 .cheat .ch {
   font-weight: 700;
   min-width: 1.6em;
+  flex-shrink: 0;
 }
 
+/* Controls span the full row, with the glyph allowed to scroll */
 .cheat-controls li {
   grid-column: 1 / -1;
+  overflow: hidden;
+}
+
+/* On very narrow screens, stack the control label and glyph vertically */
+@media (max-width: 480px) {
+  .cheat-controls li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.4rem;
+  }
 }
 
 .history {
@@ -645,6 +790,17 @@
   color: var(--text);
   font: inherit;
   cursor: pointer;
+  /* Prevent text from overflowing the button */
+  overflow: hidden;
+  min-width: 0;
+}
+
+.history button span {
+  /* Allow the message text to wrap rather than overflow */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  flex: 1;
 }
 
 .history button:hover {
@@ -653,14 +809,15 @@
 
 .history time {
   color: var(--text-soft);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .history .stop {
   color: var(--text-soft);
-  font-size: 0.85rem;
-  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
 }
 
 .history .kind-sos {
@@ -701,14 +858,15 @@
 }
 
 .alarm p {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  overflow-wrap: break-word;
 }
 
 .alarm .btn {
   margin-top: 1.5rem;
   min-height: 88px;
-  min-width: 260px;
-  font-size: 1.8rem;
+  min-width: min(260px, 90vw);
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
   background: #fff;
   color: #3a0606;
   border-color: #fff;
@@ -721,9 +879,10 @@
 }
 
 .fallback-speech p {
-  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-size: clamp(1.8rem, 7vw, 4.5rem);
   font-weight: 700;
   max-width: 18ch;
+  overflow-wrap: break-word;
 }
 
 /* --- Screens: trainer, phrasebook, settings, onboarding ------------------------- */
@@ -736,7 +895,7 @@
 .two-col {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   align-items: start;
 }
 
@@ -746,30 +905,31 @@
   gap: 0.75rem;
   padding: 1.5rem;
   text-align: center;
+  overflow: hidden;
 }
 
 .trainer-target {
   font-family: 'IM Fell English', Georgia, serif;
-  font-size: clamp(4rem, 12vw, 7rem);
+  font-size: clamp(3.5rem, 12vw, 7rem);
   line-height: 1;
   color: var(--brass-light);
 }
 
 .trainer-glyphs {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
   color: var(--text);
 }
 
 .feedback-ok {
   color: var(--ok);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
 
 .feedback-bad {
   color: var(--warn);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
 
 .lessons {
@@ -804,10 +964,11 @@
 
 .meter-row {
   display: grid;
-  grid-template-columns: 6rem 1fr 3rem;
+  grid-template-columns: 5rem 1fr 2.5rem;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
+  font-size: 0.9rem;
 }
 
 .camera-box {
@@ -844,24 +1005,41 @@
   opacity: 1;
 }
 
+/* --- Phrasebook ---------------------------------------------------------------- */
+
 .phrase-table {
   width: 100%;
   border-collapse: collapse;
+  /* Table must not overflow its panel */
+  table-layout: fixed;
 }
 
 .phrase-table th,
 .phrase-table td {
-  padding: 0.6rem 0.5rem;
+  padding: 0.5rem 0.4rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: middle;
+  /* Long phrases wrap, not overflow */
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .phrase-table th {
   color: var(--text-soft);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.phrase-table th:first-child,
+.phrase-table td:first-child {
+  width: 6.5rem;
+}
+
+.phrase-table th:last-child,
+.phrase-table td:last-child {
+  width: 7rem;
 }
 
 .phrase-code {
@@ -870,9 +1048,13 @@
   white-space: nowrap;
 }
 
+/* --- Settings ----------------------------------------------------------------- */
+
 .settings-section {
   scroll-margin-top: 1rem;
 }
+
+/* --- Onboarding --------------------------------------------------------------- */
 
 .onboarding {
   max-width: 760px;
@@ -901,13 +1083,13 @@
 .choice-grid {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
 }
 
 .choice {
   display: grid;
   gap: 0.35rem;
-  min-height: 110px;
+  min-height: 100px;
   padding: 1rem;
   border: 2px solid var(--border);
   border-radius: 14px;
@@ -919,7 +1101,7 @@
 }
 
 .choice strong {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .choice[aria-pressed='true'] {
@@ -932,6 +1114,7 @@
   padding: 0.75rem 1rem;
   background: var(--surface-2);
   border-radius: 8px;
+  overflow-wrap: break-word;
 }
 
 .big-count {

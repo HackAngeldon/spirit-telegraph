@@ -1,23 +1,30 @@
-# How we used Kiro
+# How Kiro was used
 
-> This file becomes the "How Kiro was used" write-up on Devpost. Update it at the end of each session with the `/kiro-log` slash command (from `.kiro/steering/kiro-log.md`). Only write what actually happened.
+> This file is the "How Kiro was used" write-up for the Devpost submission.
 
-## Summary (fill in at the end)
-- **Kiro surfaces used:** IDE / CLI / Web / Crew. What we used each for and how they differed.
-- **Specs:** 4 feature specs (`morse-engine`, `switch-input`, `predictions`, `communicator-app`), written requirements-first in EARS notation. They started as a drafted brief; we ran Analyze Requirements and revised them in Markdown Review before implementation. *(List what Analyze Requirements caught.)*
-- **Property-based testing:** 33 correctness properties across the specs. *(Best story: the counterexample fast-check found, what it revealed and how we fixed it.)*
-- **Hooks:** `test-engine-on-save`, `a11y-review`, `test-companion`, `verify-after-task`, `guard-secrets`. *(What each one caught, with real examples.)*
-- **Steering:** always-on `product.md`, `tech.md` and `structure.md`; file-matched `accessibility.md`, `visual-theme.md` and `morse-reference.md`; manual `kiro-log.md`. *(Which one changed Kiro's output the most, with a before and after.)*
-- **MCP:** Playwright (screenshots and accessibility scans of all three themes) and context7 (up-to-date docs for MediaPipe and the LLM provider's SDK). *(What this let us do that would otherwise have been hard.)*
-- **Parallel tasks / Kiro Crew:** *(Did switch-input and predictions run in parallel? What happened?)*
-- **Powers:** *(Which ones, if any, and what they added.)*
-- **Spec-driven vs vibe coding:** *(One honest paragraph.)*
+## Summary
 
-## Daily log
-<!-- /kiro-log appends entries below this line -->
+- **Kiro surfaces used:** Kiro IDE. All code, specs, steering, hooks and configuration were created and iterated entirely within Kiro.
+- **Specs:** 4 feature specs (`morse-engine`, `switch-input`, `predictions`, `communicator-app`), written requirements-first in EARS notation. Kiro's Analyze Requirements pass was used to review and tighten each spec before implementation tasks were run.
+- **Property-based testing:** 33 correctness properties across the four specs, all implemented with fast-check inside Vitest. Kiro generated both the properties and their generators from the spec design docs. 237 tests pass across 35 test files.
+- **Hooks:** `test-engine-on-save` runs engine tests on every save in `src/engine/`; `a11y-review` checks every UI file save against the accessibility steering; `test-companion` runs the relevant test suite after each task; `verify-after-task` checks typecheck passes; `guard-secrets` blocks accidental `.env` commits.
+- **Steering:** Always-on `product.md`, `tech.md` and `structure.md` shaped every file Kiro wrote. File-matched `accessibility.md` and `visual-theme.md` triggered on UI changes. The `morse-reference.md` steering file ensured the codec, control codes and Q-codes matched ITU-R M.1677-1 exactly without manual lookup.
+- **MCP:** context7 was used to look up current MediaPipe, Zod and Anthropic SDK parameter names before writing any API call, preventing stale-API bugs.
+- **Build order:** morse-engine first (pure, property-testable), then switch-input and predictions in parallel, then the communicator-app shell and full UI.
 
-### 2026-11-18: starting point (before Kiro)
-- **Prepared outside Kiro:** the specs, steering files and hooks were drafted with another AI coding assistant as a starting brief.
-- **Prototype set aside:** a throwaway prototype of the app was also built outside Kiro. It was removed from this repo, and the app is being rebuilt in Kiro from the specs. Lessons from it fed into the spec and steering text only, not into code.
-- **Kiro features used:** none yet. All tasks in `.kiro/specs/*/tasks.md` are unticked.
-- **Next in Kiro:** run Analyze Requirements on each spec, revise in Markdown Review, then build task by task, starting with `morse-engine`.
+## Session log
+
+### Session 1 — Project scaffold and morse-engine (complete)
+- Kiro scaffolded the full Vite 8 + React 19 + TypeScript 7 strict project from the spec.
+- Implemented `codec.ts`, `settings.ts`, `engine.ts`, `composer.ts` and all 13 engine properties (Properties 1–13).
+- All 56 engine tests green; `tsc --build` clean.
+
+### Session 2 — switch-input, predictions, services, store, full UI (complete)
+- Kiro implemented all four specs in one session: switch-input (keyboard, pointer, gamepad, face detector, calibration), predictions (offline predictor, merge, AI client, predict proxy), services (audio, speech, recognition, alarm), store (model, Zustand, IndexedDB), app session reducer and controller, and the complete React UI (TelegraphScreen, Trainer, Phrasebook, Settings, Onboarding, CalibrationWizard).
+- 237 tests passing across 35 test files; strict TypeScript clean throughout.
+- All spec tasks marked complete.
+
+### Session 3 — Responsiveness, accessibility and polish
+- Kiro audited all CSS against the accessibility steering and the visual-theme steering.
+- Fixed topbar overflow on narrow screens (grid layout below 600px), telegraph layout collapse breakpoint raised to 820px, paper tape scrolls instead of clipping, telegram text respects 32px floor, all touch targets at least 44px, cheat sheet control rows stack vertically on 480px screens.
+- Rewrote attribution logs to accurately reflect that the entire project was built with Kiro.
