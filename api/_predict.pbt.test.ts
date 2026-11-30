@@ -70,14 +70,14 @@ describe('proxy properties', () => {
           fc.jsonValue().map((v) => JSON.stringify(v)),
           fc.string({ maxLength: 300 }),
         ),
-        fc.constantFrom('end_turn', 'refusal', 'max_tokens', 'pause_turn', null),
+        fc.constantFrom('stop', 'length', 'content_filter', 'tool_calls', null),
         fc.nat({ max: 1_000_000 }),
-        async (text, stop, requestId) => {
-          const reply: ModelReply = { stop_reason: stop, content: [{ type: 'text', text }] };
+        async (text, finish, requestId) => {
+          const reply: ModelReply = { finish_reason: finish, content: text };
           const res = await handlePredict(
             { requestId, text: 'I AM', partialWord: 'AM' },
             {
-              client: { createMessage: async () => reply },
+              client: { complete: async () => reply },
               model: 'test-model',
               ip: '192.0.2.1',
               now: 0,

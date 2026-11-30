@@ -4,7 +4,7 @@
 
 ## Summary
 
-- **Kiro surfaces used:** Kiro IDE. All code, specs, steering, hooks and configuration were created and iterated entirely within Kiro.
+- **Kiro surfaces used:** Kiro IDE. All code, specs, steering, hooks and configuration were created and iterated within Kiro, except the switch of the AI proxy to Groq (Session 4).
 - **Specs:** 4 feature specs (`morse-engine`, `switch-input`, `predictions`, `communicator-app`), written requirements-first in EARS notation. Kiro's Analyze Requirements pass was used to review and tighten each spec before implementation tasks were run.
 - **Property-based testing:** 33 correctness properties across the four specs, all implemented with fast-check inside Vitest. Kiro generated both the properties and their generators from the spec design docs. 237 tests pass across 35 test files.
 - **Hooks:** `test-engine-on-save` runs engine tests on every save in `src/engine/`; `a11y-review` checks every UI file save against the accessibility steering; `test-companion` runs the relevant test suite after each task; `verify-after-task` checks typecheck passes; `guard-secrets` blocks accidental `.env` commits.
@@ -28,3 +28,9 @@
 - Kiro audited all CSS against the accessibility steering and the visual-theme steering.
 - Fixed topbar overflow on narrow screens (grid layout below 600px), telegraph layout collapse breakpoint raised to 820px, paper tape scrolls instead of clipping, telegram text respects 32px floor, all touch targets at least 44px, cheat sheet control rows stack vertically on 480px screens.
 - Rewrote attribution logs to accurately reflect that the entire project was built with Kiro.
+
+### Session 4 — AI provider switched to Groq (2026-11-30, outside Kiro)
+- Kiro credits ran out, so this change was made with Claude Code, not Kiro.
+- `api/predict.ts` now calls Groq's chat completions API with plain `fetch` (no SDK). The default model is `openai/gpt-oss-20b` with strict JSON schema output and low reasoning effort; other Groq models use JSON object mode.
+- The key is read from `PREDICT_API_KEY`, matching the predictions spec, README and `.env.example` (the code previously read `ANTHROPIC_API_KEY`). `@anthropic-ai/sdk` was removed.
+- Proxy tests were updated for the new request and response shapes; 242 tests pass across 35 files.

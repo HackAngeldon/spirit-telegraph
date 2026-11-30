@@ -23,7 +23,6 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.10.0",
     "@fontsource/atkinson-hyperlegible": "^5.3.0",
     "@fontsource/im-fell-english": "^5.3.0",
     "@mediapipe/tasks-vision": "^1.2.3",

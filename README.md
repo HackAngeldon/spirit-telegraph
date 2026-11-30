@@ -2,9 +2,9 @@
 
 **Give the living a voice.** A single-switch Morse communicator for people who can't speak or type. It works with a blink, an eyebrow raise, a key or a tap, predicts what you mean, and speaks it aloud. It runs in the browser, works offline, and camera frames never leave the device.
 
-Built for **Kiroween 2026** (Resurrection category) — entirely with the Kiro IDE. In 1848 the "spiritual telegraph" claimed to talk with the dead; we bring back the telegraph key so the living can be heard.
+Built for **Kiroween 2026** (Resurrection category) with the Kiro IDE. In 1848 the "spiritual telegraph" claimed to talk with the dead; we bring back the telegraph key so the living can be heard.
 
-> **Built 100% with Kiro.** Every file — engine, input, predictions, UI, tests, specs, steering and hooks — was created inside the Kiro IDE. See `docs/KIRO_USAGE.md` for the full write-up.
+> **Built with Kiro.** The engine, input, predictions, UI, tests, specs, steering and hooks were created inside the Kiro IDE. One exception: after Kiro credits ran out, the AI proxy (`api/predict.ts`) was switched to Groq with Claude Code. See `docs/KIRO_USAGE.md` for the full write-up.
 
 ---
 
@@ -28,7 +28,7 @@ api/
 ```
 
 **33 correctness properties** across the four specs — all implemented and green.  
-**237 tests, 35 test files** — all passing.
+**242 tests, 35 test files** — all passing.
 
 ## Running locally
 
@@ -40,7 +40,7 @@ npm run dev        # http://localhost:5173
 Copy `.env.example` to `.env` for local AI predictions. The app works fully without it; AI suggestions are optional and opt-in.
 
 ```bash
-npm test           # all 237 unit + property tests
+npm test           # all 242 unit + property tests
 npm run typecheck  # tsc --build, no errors
 ```
 
@@ -64,7 +64,7 @@ The app is designed for **Vercel** — the `api/predict.ts` serverless function 
 vercel --prod
 ```
 
-Set `PREDICT_API_KEY` and `PREDICT_MODEL` in the Vercel project environment for AI suggestions.
+For AI suggestions, set `PREDICT_API_KEY` to a [Groq](https://console.groq.com) API key in the Vercel project environment. `PREDICT_MODEL` is optional and defaults to `openai/gpt-oss-20b`. Redeploy after changing either.
 
 ## Important
 

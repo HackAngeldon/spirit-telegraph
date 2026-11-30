@@ -1,6 +1,6 @@
 // Manual evaluation of AI reply suggestions (predictions spec, task 6).
 //
-// THIS COSTS MONEY. Every question is a real Claude API call billed to the ANTHROPIC_API_KEY of
+// THIS CAN COST MONEY. Every question is a real Groq API call billed to the PREDICT_API_KEY of
 // the server you point it at. Run it only against your own `vercel dev` or deployment, with your
 // own key, and never in CI. `--dry-run` prints the questions and the no-AI baseline for free.
 //

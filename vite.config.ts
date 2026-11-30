@@ -49,7 +49,7 @@ function devApi(): Plugin {
 export default defineConfig(({ mode }) => {
   // Make server-only keys from .env visible to the local API (never to the browser bundle).
   const env = loadEnv(mode, process.cwd(), '');
-  for (const key of ['ANTHROPIC_API_KEY', 'PREDICT_MODEL']) {
+  for (const key of ['PREDICT_API_KEY', 'PREDICT_MODEL']) {
     if (env[key] && !process.env[key]) process.env[key] = env[key];
   }
 

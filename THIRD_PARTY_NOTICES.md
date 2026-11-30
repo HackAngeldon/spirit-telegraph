@@ -20,6 +20,10 @@ corpus. It is part of this repository and covered by its MIT license.
 | ------------------- | ------------------------------------------------- | ---------- |
 | `idb-keyval`        | Storing learned words in the browser's IndexedDB  | Apache-2.0 |
 | `zod`               | Validating stored history and API requests/replies | MIT        |
-| `@anthropic-ai/sdk` | Calling the Claude API from `api/predict.ts` (server only, never shipped to the browser) | Apache-2.0 |
 
 The full license texts ship with each package in `node_modules/<package>/`.
+
+### AI service
+
+Optional AI suggestions come from [Groq](https://groq.com)'s hosted API. `api/predict.ts` calls it
+server-side with plain `fetch`, so no Groq code is bundled or shipped to the browser.
