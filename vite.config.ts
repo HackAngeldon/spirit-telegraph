@@ -53,11 +53,7 @@ export default defineConfig(({ mode }) => {
     if (env[key] && !process.env[key]) process.env[key] = env[key];
   }
 
-  // On GitHub Pages the app lives at /spirit-telegraph/; locally it lives at /.
-  const base = mode === 'production' ? '/spirit-telegraph/' : '/';
-
   return {
-    base,
     plugins: [
       react(),
       devApi(),
