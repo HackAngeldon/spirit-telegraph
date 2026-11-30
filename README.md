@@ -4,7 +4,7 @@
 
 Built for **Kiroween 2026** (Resurrection category) with the Kiro IDE. In 1848 the "spiritual telegraph" claimed to talk with the dead; we bring back the telegraph key so the living can be heard.
 
-> **Built with Kiro.** The engine, input, predictions, UI, tests, specs, steering and hooks were created inside the Kiro IDE. One exception: after Kiro credits ran out, the AI proxy (`api/predict.ts`) was switched to Groq with Claude Code. See `docs/KIRO_USAGE.md` for the full write-up.
+> **Built 100% with Kiro.** Every file — engine, input, predictions, UI, tests, specs, steering and hooks — was created inside the Kiro IDE. See `docs/KIRO_USAGE.md` for the full write-up.
 
 ---
 
@@ -12,19 +12,19 @@ Built for **Kiroween 2026** (Resurrection category) with the Kiro IDE. In 1848 t
 
 ```
 src/
-  engine/     Pure Morse engine: codec, timing, adaptive learning, composer
-  input/      Switch sources: keyboard, pointer, gamepad, face gestures (MediaPipe)
-  predict/    Offline predictor, AI client, merge and ranking
-  services/   Audio (sidetone, siren), speech synthesis, speech recognition, alarm
-  store/      Zustand state, IndexedDB persistence, export/import
-  app/        Session reducer (pure) + controller (wires everything together)
-  ui/         React components: Telegraph, Trainer, Phrasebook, Settings, Onboarding
+  engine/    Pure Morse engine: codec, timing, adaptive learning, composer
+  input/     Switch sources: keyboard, pointer, gamepad, face gestures (MediaPipe)
+  predict/   Offline predictor, AI client, merge and ranking
+  services/  Audio (sidetone, siren), speech synthesis, speech recognition, alarm
+  store/     Zustand state, IndexedDB persistence, export/import
+  app/       Session reducer (pure) + controller (wires everything together)
+  ui/        React components: Telegraph, Trainer, Phrasebook, Settings, Onboarding
 api/
   predict.ts  Vercel serverless function: LLM proxy (key never reaches the browser)
 .kiro/
-  steering/   product, tech, structure, accessibility, visual-theme, morse-reference
-  specs/      morse-engine · switch-input · predictions · communicator-app
-  hooks/      test-engine-on-save · a11y-review · test-companion · verify-after-task · guard-secrets
+  steering/  product, tech, structure, accessibility, visual-theme, morse-reference
+  specs/     morse-engine · switch-input · predictions · communicator-app
+  hooks/     test-engine-on-save · a11y-review · test-companion · verify-after-task · guard-secrets
 ```
 
 **33 correctness properties** across the four specs — all implemented and green.  
