@@ -1,0 +1,103 @@
+/* Theme tokens. Components use these variables only — never raw colours.
+   Contrast targets: text ≥ 4.5:1 (séance), ≥ 7:1 (high-contrast themes). */
+
+:root,
+:root[data-theme='seance'] {
+  color-scheme: dark;
+  --bg: #17110d;
+  --bg-glow: #2a1b10;
+  --surface: #241a14;
+  --surface-2: #2f221a;
+  --border: #4d3828;
+  --paper: #f3e6c8;
+  --paper-edge: #d8c295;
+  --ink: #1d1410;
+  --ink-soft: #5a4632;
+  --text: #f5ead2;
+  --text-soft: #cdbb9b;
+  --brass: #c9a24a;
+  --brass-light: #ecd28c;
+  --brass-dark: #7d5f1f;
+  --wood: #3b2618;
+  --wood-light: #5c3b23;
+  --oxblood: #7a1f1f;
+  --oxblood-bright: #c0392b;
+  --ghost: #9fd3c7;
+  --ghost-dim: rgb(159 211 199 / 0.14);
+  --focus: #ffd166;
+  --ok: #9fd8a8;
+  --warn: #f2b86b;
+  --flame: #ffb347;
+  --flame-core: #fff1c1;
+  --shadow: 0 14px 40px rgb(0 0 0 / 0.5);
+  --texture: radial-gradient(1200px 600px at 50% -10%, var(--bg-glow), transparent 70%);
+  --paper-texture: repeating-linear-gradient(
+    0deg,
+    transparent 0 31px,
+    rgb(90 70 50 / 0.12) 31px 32px
+  );
+}
+
+:root[data-theme='contrast-dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-glow: #000000;
+  --surface: #0d0d0d;
+  --surface-2: #1a1a1a;
+  --border: #ffffff;
+  --paper: #000000;
+  --paper-edge: #ffffff;
+  --ink: #ffffff;
+  --ink-soft: #e6e6e6;
+  --text: #ffffff;
+  --text-soft: #e6e6e6;
+  --brass: #ffc233;
+  --brass-light: #ffd770;
+  --brass-dark: #b38200;
+  --wood: #1a1a1a;
+  --wood-light: #333333;
+  --oxblood: #b00000;
+  --oxblood-bright: #ff4d4d;
+  --ghost: #7fffd4;
+  --ghost-dim: rgb(127 255 212 / 0.16);
+  --focus: #ffff00;
+  --ok: #7dff9a;
+  --warn: #ffc233;
+  --flame: #ffc233;
+  --flame-core: #ffffff;
+  --shadow: none;
+  --texture: none;
+  --paper-texture: none;
+}
+
+:root[data-theme='contrast-light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-glow: #ffffff;
+  --surface: #f2f2f2;
+  --surface-2: #e6e6e6;
+  --border: #000000;
+  --paper: #ffffff;
+  --paper-edge: #000000;
+  --ink: #000000;
+  --ink-soft: #1f1f1f;
+  --text: #000000;
+  --text-soft: #1f1f1f;
+  --brass: #0b3d91;
+  --brass-light: #1f5fcf;
+  --brass-dark: #062a66;
+  --wood: #d9d9d9;
+  --wood-light: #bfbfbf;
+  --oxblood: #a30000;
+  --oxblood-bright: #d10000;
+  --ghost: #00594c;
+  --ghost-dim: rgb(0 89 76 / 0.1);
+  --focus: #0b3d91;
+  --ok: #00591f;
+  --warn: #7a4a00;
+  --flame: #d97706;
+  --flame-core: #fde68a;
+  --shadow: none;
+  --texture: none;
+  --paper-texture: none;
+}
